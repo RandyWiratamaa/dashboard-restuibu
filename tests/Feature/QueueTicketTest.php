@@ -71,6 +71,13 @@ class QueueTicketTest extends TestCase
             $table->string('status_bayar', 20);
             $table->string('status_poli', 10);
         });
+
+        Schema::connection('sqlite')->create('antripoli', function (Blueprint $table) {
+            $table->string('kd_dokter', 20)->nullable();
+            $table->string('kd_poli', 5)->nullable();
+            $table->string('status', 1)->nullable();
+            $table->string('no_rawat', 17);
+        });
     }
 
     public function test_it_issues_service_numbers_and_resets_the_sequence_each_day(): void
@@ -95,7 +102,7 @@ class QueueTicketTest extends TestCase
         $this->assertSame(0, DB::table('reg_periksa')->count());
     }
 
-    public function test_registration_creates_a_visit_and_queue_ticket_for_an_existing_patient(): void
+    public function test_registration_creates_a_visit_and_polyclinic_queue_entry_for_an_existing_patient(): void
     {
         $this->travelTo(now('Asia/Jakarta')->setDate(2026, 12, 5)->setTime(10, 0));
         DB::table('pasien')->insert([
@@ -144,10 +151,84 @@ class QueueTicketTest extends TestCase
         ])->assertOk()
             ->assertSee('P-01')
             ->assertSee('Pasien Uji')
-            ->assertSee('2026/12/05/000001')
-            ->assertSee('0001');
+            ->assertSee('2026/12/05/000001');
 
         $this->assertSame(1, DB::table('reg_periksa')->count());
-        $this->assertSame(1, DB::table('antriloketcetak')->count());
+        $this->assertSame(1, DB::table('antripoli')->count());
+        $this->assertSame(0, DB::table('antriloketcetak')->count());
+        $this->assertDatabaseHas('antripoli', [
+            'kd_dokter' => 'D0001',
+            'kd_poli' => 'U0001',
+            'status' => '0',
+            'no_rawat' => '2026/12/05/000001',
+        ]);
+    }
+
+    public function test_staff_dashboards_only_list_their_own_tickets_from_today(): void
+    {
+        $this->travelTo(now('Asia/Jakarta')->setDate(2026, 12, 5)->setTime(10, 0));
+        DB::table('antriloketcetak')->insert([
+            ['tanggal' => '2026-12-04', 'jam' => '08:00:00', 'nomor' => 'A-01'],
+            ['tanggal' => '2026-12-05', 'jam' => '08:02:00', 'nomor' => 'A-01'],
+        ]);
+        DB::table('reg_periksa')->insert([
+            [
+                'no_reg' => '0001',
+                'no_rawat' => '2026/12/05/000001',
+                'tgl_registrasi' => '2026-12-05',
+                'no_rkm_medis' => '000123',
+                'kd_poli' => 'U0001',
+                'stts_daftar' => 'Lama',
+                'status_lanjut' => 'Ralan',
+                'kd_pj' => 'A02',
+                'status_bayar' => 'Belum Bayar',
+                'status_poli' => 'Lama',
+            ],
+            [
+                'no_reg' => '0002',
+                'no_rawat' => '2026/12/05/000002',
+                'tgl_registrasi' => '2026-12-05',
+                'no_rkm_medis' => '000124',
+                'kd_poli' => 'U0001',
+                'stts_daftar' => 'Lama',
+                'status_lanjut' => 'Ralan',
+                'kd_pj' => 'A02',
+                'status_bayar' => 'Belum Bayar',
+                'status_poli' => 'Lama',
+            ],
+        ]);
+        DB::table('pasien')->insert([
+            ['no_rkm_medis' => '000123', 'nm_pasien' => 'Pasien Uji', 'kd_pj' => 'A02'],
+            ['no_rkm_medis' => '000124', 'nm_pasien' => 'Pasien Kedua', 'kd_pj' => 'A02'],
+        ]);
+        DB::table('poliklinik')->insert([
+            ['kd_poli' => 'U0001', 'nm_poli' => 'Poliklinik Kandungan', 'registrasilama' => 35000, 'status' => '1'],
+        ]);
+        DB::table('antripoli')->insert([
+            ['kd_dokter' => 'D0001', 'kd_poli' => 'U0001', 'status' => '0', 'no_rawat' => '2026/12/05/000001'],
+            ['kd_dokter' => 'D0001', 'kd_poli' => 'U0001', 'status' => '0', 'no_rawat' => '2026/12/05/000002'],
+        ]);
+
+        $this->get('/pemanggil/poliklinik')
+            ->assertOk()
+            ->assertSee('Pemanggil Antrean Poliklinik');
+        $this->get('/pemanggil/administrasi')
+            ->assertOk()
+            ->assertSee('Pemanggil Antrean Administrasi');
+
+        $this->get('/pemanggil/P/status')
+            ->assertOk()
+            ->assertJsonPath('ticket_date', '2026-12-05')
+            ->assertJsonPath('tickets.0.number', 'P-01')
+            ->assertJsonPath('tickets.0.patient_name', 'Pasien Uji')
+            ->assertJsonPath('tickets.0.clinic_name', 'Poliklinik Kandungan')
+            ->assertJsonPath('tickets.1.number', 'P-02')
+            ->assertJsonPath('tickets.1.patient_name', 'Pasien Kedua');
+
+        $this->get('/pemanggil/A/status')
+            ->assertOk()
+            ->assertJsonPath('tickets', ['A-01']);
+
+        $this->assertFalse(Schema::hasColumn('antriloketcetak', 'dipanggil_at'));
     }
 }

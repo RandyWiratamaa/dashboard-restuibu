@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{font-family:'DM Sans',Arial,sans-serif;color:#233c37;background:#f4f8f7;font-synthesis:none;text-rendering:optimizeLegibility;--deep:#276f6b;--deepest:#193d35;--muted:#7d908b;--line:#e3ece8;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 4%,#e6f2e9 0,transparent 28%),#f4f8f7}
+button,a{font:inherit}
+.caller-dashboard{width:min(1200px,100%);min-height:100vh;margin:0 auto;padding:32px;display:flex;flex-direction:column}
+.caller-header{position:relative;padding:28px 30px;background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 22px #234b3c0d}
+.back-link{display:inline-block;margin-bottom:25px;color:var(--deep);font-size:12px;font-weight:700;text-decoration:none}
+.back-link:hover{text-decoration:underline}
+.eyebrow,.section-label{color:var(--deep);font-size:10px;font-weight:800;letter-spacing:.16em}
+.caller-header h1{margin:8px 0;color:var(--deepest);font:800 clamp(26px,4vw,38px)/1.15 Manrope,sans-serif}
+.caller-header p{margin:0;color:var(--muted);font-size:14px}
+.caller-content{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);gap:20px;flex:1;margin-top:22px}
+.current-panel,.waiting-panel{min-width:0;padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--white);box-shadow:0 6px 22px #234b3c0d}
+.current-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.current-number{margin:18px 0;color:var(--deepest);font:800 clamp(74px,13vw,150px)/1 Manrope,sans-serif;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.current-patient{margin-top:8px;color:var(--deepest);font:700 clamp(20px,3vw,30px)/1.2 Manrope,sans-serif}
+.current-clinic{margin-top:6px;color:var(--deep);font-size:16px;font-weight:600}
+.current-time{min-height:20px;color:var(--muted);font-size:13px}
+.call-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,520px);margin-top:30px}
+.call-actions button{min-height:56px;padding:12px;border:0;border-radius:12px;font-weight:800;cursor:pointer;touch-action:manipulation}
+.call-actions button:focus-visible{outline:3px solid #a0d6b4;outline-offset:3px}
+.call-actions button:disabled{opacity:.45;cursor:not-allowed}
+.call-next-button{background:var(--deep);color:#fff}
+.call-next-button:hover:not(:disabled){background:var(--deepest)}
+.recall-button{background:#edf4f0;color:var(--deepest)}
+.recall-button:hover:not(:disabled){background:#dcece3}
+.caller-status{min-height:20px;margin:17px 0 0;color:var(--muted);font-size:12px}
+.waiting-panel{display:flex;flex-direction:column}
+.waiting-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.waiting-heading h2{margin:6px 0 0;color:var(--deepest);font:700 20px Manrope,sans-serif}
+.live-indicator{display:flex;align-items:center;gap:7px;color:var(--deep);font-size:11px;font-weight:700}
+.live-indicator i{width:7px;height:7px;border-radius:50%;background:#4b9b66;box-shadow:0 0 0 4px #4b9b6620}
+.waiting-list{display:flex;flex-direction:column;gap:8px;max-height:54vh;overflow:auto;margin:17px 0;padding:0;list-style:none}
+.waiting-list li{display:flex;flex-direction:column;gap:4px;padding:13px 15px;border:1px solid #edf1ef;border-radius:10px;background:#fcfdfc;color:var(--deepest);font:700 20px Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.waiting-list li small{color:var(--muted);font:500 12px 'DM Sans',Arial,sans-serif}
+.waiting-list .empty-state{color:var(--muted);font:500 13px 'DM Sans',Arial,sans-serif;text-align:center}
+.refresh-note{margin:auto 0 0;padding-top:12px;color:var(--muted);font-size:11px}
+@media(max-width:760px){.caller-dashboard{padding:14px}.caller-header{padding:22px}.caller-content{grid-template-columns:1fr;gap:12px;margin-top:12px}.current-panel,.waiting-panel{padding:21px}.current-number{font-size:clamp(74px,22vw,120px)}.waiting-list{max-height:30vh}.back-link{margin-bottom:20px}}
+@media(max-width:420px){.call-actions{grid-template-columns:1fr}.call-actions button{min-height:52px}}

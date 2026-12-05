@@ -41,11 +41,21 @@ class QueueTicketController extends Controller
             ->orderBy('jam')
             ->orderBy('nomor')
             ->get(['nomor']);
+        $polyclinicTickets = DB::table('antripoli')
+            ->where('antripoli.no_rawat', 'like', str_replace('-', '/', $today).'/%')
+            ->orderBy('antripoli.no_rawat')
+            ->get(['antripoli.no_rawat'])
+            ->values()
+            ->map(fn ($ticket, $index) => (object) [
+                'nomor' => sprintf('P-%02d', $index + 1),
+            ]);
 
-        $serviceCards = collect(self::SERVICES)->map(function ($service, $code) use ($issuedTickets) {
-            $tickets = $issuedTickets->filter(function ($ticket) use ($code) {
-                return preg_match('/^'.preg_quote($code, '/').'-\d{2}$/', $ticket->nomor) === 1;
-            });
+        $serviceCards = collect(self::SERVICES)->map(function ($service, $code) use ($issuedTickets, $polyclinicTickets) {
+            $tickets = $code === 'P'
+                ? $polyclinicTickets
+                : $issuedTickets->filter(function ($ticket) use ($code) {
+                    return preg_match('/^'.preg_quote($code, '/').'-\d{2}$/', $ticket->nomor) === 1;
+                });
 
             return array_merge($service, [
                 'code' => $code,
@@ -147,6 +157,19 @@ class QueueTicketController extends Controller
                 ]);
             }
 
+            $datePrefix = str_replace('-', '/', $date).'/';
+            $todayPolyclinicQueueCount = DB::table('antripoli')
+                ->where('no_rawat', 'like', $datePrefix.'%')
+                ->lockForUpdate()
+                ->get(['no_rawat'])
+                ->count();
+
+            if ($todayPolyclinicQueueCount >= 99) {
+                throw ValidationException::withMessages([
+                    'service_code' => 'Nomor antrean layanan ini untuk hari ini sudah mencapai batas.',
+                ]);
+            }
+
             $noRawat = $datePrefix.sprintf('%06d', $lastVisitSequence + 1);
             $noReg = sprintf('%04d', $lastRegistrationSequence + 1);
 
@@ -167,30 +190,13 @@ class QueueTicketController extends Controller
                 'status_poli' => 'Lama',
             ]);
 
-            $todayNumbers = DB::table('antriloketcetak')
-                ->where('tanggal', $date)
-                ->lockForUpdate()
-                ->pluck('nomor');
-            $lastQueueSequence = $todayNumbers->reduce(function ($highest, $number) use ($data) {
-                if (preg_match('/^'.preg_quote($data['service_code'], '/').'-(\d{2})$/', $number, $matches) === 1) {
-                    return max($highest, (int) $matches[1]);
-                }
-
-                return $highest;
-            }, 0);
-
-            if ($lastQueueSequence >= 99) {
-                throw ValidationException::withMessages([
-                    'service_code' => 'Nomor antrean layanan ini untuk hari ini sudah mencapai batas.',
-                ]);
-            }
-
-            $number = sprintf('%s-%02d', $data['service_code'], $lastQueueSequence + 1);
-            DB::table('antriloketcetak')->insert([
-                'tanggal' => $date,
-                'jam' => $time,
-                'nomor' => $number,
+            DB::table('antripoli')->insert([
+                'kd_dokter' => $data['kd_dokter'],
+                'kd_poli' => $clinic->kd_poli,
+                'status' => '0',
+                'no_rawat' => $noRawat,
             ]);
+            $number = sprintf('P-%02d', $todayPolyclinicQueueCount + 1);
 
             return [
                 'patient' => $patient,

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\QueueCallController;
 use App\Http\Controllers\QueueTicketController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,4 +20,11 @@ Route::post('/antrianpoli/cek-no-rm', [QueueTicketController::class, 'checkMedic
 Route::post('/antrianpoli/{code}/ambil', [QueueTicketController::class, 'issue'])
     ->name('antrianpoli.issue');
 
+Route::get('/pemanggil/poliklinik', [QueueCallController::class, 'polyclinic'])
+    ->name('pemanggil.poliklinik');
+Route::get('/pemanggil/administrasi', [QueueCallController::class, 'administration'])
+    ->name('pemanggil.administrasi');
+Route::get('/pemanggil/{code}/status', [QueueCallController::class, 'status'])
+    ->whereIn('code', ['P', 'A'])
+    ->name('pemanggil.status');
 Route::get('/jadwaloperasi', [DashboardController::class, 'jadwal_operasi'])->name('jadwaloperasi');
