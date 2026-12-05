@@ -22,3 +22,5 @@ yarn-error.log
 /.vscode
 /.zed
 db_sik.sql
+/public/assets/videos
+/public/assets/images
