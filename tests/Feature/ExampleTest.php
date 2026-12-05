@@ -14,6 +14,11 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertStatus(200)
+            ->assertSee('5 APLIKASI')
+            ->assertSee('Pemanggil Antrean Poliklinik')
+            ->assertSee(route('pemanggil.poliklinik'), false)
+            ->assertSee('Pemanggil Antrean Administrasi')
+            ->assertSee(route('pemanggil.administrasi'), false);
     }
 }

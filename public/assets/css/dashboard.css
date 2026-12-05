@@ -9,3 +9,10 @@
 .eyebrow,.app-copy small,.app-arrow{color:var(--dark)}
 .app-card:focus-visible{outline-color:#78a98a}
 .apps .app-card + .app-card{margin-top:12px}
+.apps{max-width:none}
+.app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.app-grid .app-card{min-height:180px;align-items:flex-start}
+.app-grid .app-card + .app-card{margin-top:0}
+.app-grid .app-copy>span{max-width:none}
+@media(max-width:900px){.app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.app-grid{grid-template-columns:1fr}.app-grid .app-card{min-height:130px}}
