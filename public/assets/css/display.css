@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{--teal:#399b96;--teal-dark:#276f6b;--teal-light:#e7f4f2;--bg:#f4f8f7;--white:#fff;--yellow:#ffc329;--navy:#202b3f;--ink:#243b39;--muted:#7c908d;--line:#e5eeeb;font-family:'DM Sans',Arial,sans-serif;color:var(--ink);font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg)}body{min-height:100vh;min-height:100svh}.display-shell{width:min(100%,1920px);min-height:100vh;min-height:100svh;margin:0 auto;padding:20px 28px 18px;display:flex;flex-direction:column;gap:16px}.topbar{min-height:96px;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px #244f4010;display:flex;align-items:center;justify-content:space-between;padding:15px 28px}.clock-block{display:flex;align-items:center;gap:15px}.clock-icon{width:48px;height:48px;border-radius:14px;background:var(--teal-light);display:grid;place-items:center;color:var(--teal-dark)}.clock-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.clock-line{display:flex;align-items:baseline;gap:9px}.clock-line time{font:800 30px/1 Manrope,sans-serif;letter-spacing:.035em;color:#23413e;font-variant-numeric:tabular-nums}.timezone{background:#e9f4f2;color:var(--teal-dark);border-radius:5px;padding:4px 6px;font-size:10px;font-weight:800;letter-spacing:.07em}.date-line{margin-top:7px;color:#7d8f8c;font-size:12px;font-weight:500}.hospital-brand{display:flex;align-items:center;gap:17px;text-align:right}.brand-label{color:#82928f;font-size:10px;font-weight:700;letter-spacing:.18em}.brand-copy h1{margin:3px 0 1px;font:800 23px/1.12 Manrope,sans-serif;letter-spacing:.035em;color:var(--teal-dark)}.brand-copy p{margin:0;color:#758783;font-size:11px}.brand-logo{width:52px;height:52px;border-radius:16px;background:var(--teal);display:grid;place-items:center;box-shadow:0 5px 12px #399b9633}.brand-logo svg{width:28px;height:28px;fill:var(--white)}.dashboard-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(255px,25fr) minmax(300px,32fr) minmax(380px,43fr);gap:16px}.queue-column{min-height:0;display:flex;flex-direction:column;gap:14px}.queue-card{flex:1;min-height:0;overflow:hidden;border-radius:17px;background:var(--white);border:1px solid #e4eeeb;box-shadow:0 5px 20px #264f4010;display:flex;flex-direction:column}.queue-card-head{min-height:59px;color:white;padding:0 17px;display:flex;align-items:center;justify-content:space-between}.teal-head{background:var(--teal)}.navy-head{background:var(--navy)}.head-title{display:flex;align-items:center;gap:9px}.head-title h2{font:700 clamp(12px,1vw,15px) Manrope,sans-serif;letter-spacing:.065em;margin:0}.small-icon{width:29px;height:29px;border-radius:9px;background:#ffffff24;display:grid;place-items:center}.small-icon svg,.recall svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.recall{width:31px;height:31px;border-radius:9px;background:#ffffff24;color:white;display:grid;place-items:center}.queue-card-body{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 10px}.service-label{margin:0 0 10px;color:#7a8b88;font-size:clamp(9px,.78vw,12px);font-weight:700;letter-spacing:.16em;text-align:center}.queue-number{color:var(--teal-dark);font:800 clamp(40px,5vw,78px)/1 Manrope,sans-serif;letter-spacing:-.055em;white-space:nowrap;font-variant-numeric:tabular-nums}.customer-card .queue-number{color:var(--navy);font-size:clamp(36px,4.3vw,66px)}.counter-line{display:flex;align-items:center;gap:7px;margin-top:20px;color:#869591;font-size:clamp(9px,.72vw,11px);text-align:center}.status-dot,.live-dot{width:7px;height:7px;border-radius:50%;background:#54b49d;box-shadow:0 0 0 3px #54b49d20;flex:none}.navy-dot{background:#7184a5;box-shadow:0 0 0 3px #7184a520}.queue-footnote{display:flex;align-items:center;justify-content:center;gap:8px;color:#869591;font-size:10px;padding:2px 4px}.live-dot{width:6px;height:6px}.panel{min-width:0;min-height:0;border-radius:18px;overflow:hidden;box-shadow:0 5px 20px #264f4012;border:1px solid #e4eeeb}.promo-panel{position:relative;background:#dceae6}.promo-slides,.promo-slide{position:absolute;inset:0}.promo-slide{opacity:0;transition:opacity 1s ease;background-size:cover;background-position:center}.promo-slide.active{opacity:1}.promo-shade{position:absolute;inset:0;background:linear-gradient(180deg,#172d2910 30%,#132c28b8 100%)}.promo-caption{position:absolute;left:clamp(23px,3vw,45px);right:22px;bottom:clamp(68px,8vh,100px);color:white;text-shadow:0 2px 15px #142d2980}.caption-kicker{font-size:10px;font-weight:800;letter-spacing:.19em;color:#d6f2e9}.promo-caption h2{margin:11px 0 9px;font:800 clamp(26px,3vw,45px)/1.13 Manrope,sans-serif;letter-spacing:-.04em}.promo-caption p{margin:0;font-size:clamp(11px,1vw,14px);color:#e1eeeb}.promo-label{position:absolute;top:18px;left:18px;padding:8px 11px;border-radius:8px;background:#ffffffed;color:var(--teal-dark);font-size:9px;font-weight:800;letter-spacing:.1em}.caption-star{color:#e4ad23;margin-right:4px}.slide-indicators{position:absolute;left:clamp(23px,3vw,45px);bottom:25px;display:flex;gap:7px}.slide-indicator{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#ffffff8c;cursor:pointer;transition:width .2s ease,background .2s ease}.slide-indicator.active{width:24px;border-radius:99px;background:var(--yellow)}.media-panel{background:white;display:flex;flex-direction:column;padding:15px}.media-heading{min-height:39px;display:flex;align-items:center;gap:10px;padding:0 2px 12px}.media-mark{width:28px;height:28px;border-radius:8px;background:var(--teal-light);display:grid;place-items:center;color:var(--teal-dark)}.media-mark svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.media-heading h2{margin:0;font:800 clamp(11px,1.05vw,15px) Manrope,sans-serif;color:#304944;letter-spacing:.055em}.video-screen{flex:1;min-height:0;width:100%;background:#080b0b;border-radius:11px;overflow:hidden}.video-screen video{display:block;width:100%;height:100%;object-fit:contain;background:#080b0b}.info-footer{min-height:62px;padding:0 22px;border-radius:13px;background:var(--teal);color:white;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 5px 14px #276f6b22}.footer-hospital{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:12px;letter-spacing:.07em}.footer-plus{width:25px;height:25px;display:grid;place-items:center;background:#ffffff24;border-radius:7px;font-size:22px;line-height:1;font-weight:500}.footer-item{display:flex;align-items:center;gap:9px;color:#f3fffd;font-size:11px;white-space:nowrap}.footer-item svg{width:16px;height:16px;fill:none;stroke:#d3f3eb;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.footer-item b{font-weight:700;color:white;margin-left:3px}
+@media(min-width:1500px){.display-shell{padding:24px 38px 20px;gap:18px}.topbar{min-height:112px;padding:18px 34px}.dashboard-grid{gap:18px}.queue-column{gap:16px}.queue-card-head{min-height:70px;padding:0 21px}.queue-card-body{padding:22px 14px}.media-panel{padding:19px}.media-heading{padding-bottom:15px}.info-footer{min-height:70px;padding:0 28px}.footer-item{font-size:13px}.footer-hospital{font-size:14px}}
+@media(max-width:1050px){.display-shell{padding:16px;gap:12px}.topbar{min-height:82px;padding:12px 18px}.dashboard-grid{grid-template-columns:minmax(220px, .8fr) minmax(260px,1fr);grid-template-rows:minmax(280px,1fr) minmax(280px,1fr)}.queue-column{grid-row:1 / 3}.promo-panel,.media-panel{min-height:280px}.info-footer{flex-wrap:wrap;justify-content:center;padding:12px 16px;row-gap:10px}.footer-hospital,.footer-item{margin:0 10px}}
+@media(max-width:650px){.display-shell{padding:10px;gap:10px}.topbar{align-items:flex-start;padding:13px;gap:10px}.clock-block{gap:9px}.clock-icon{width:38px;height:38px;border-radius:11px}.clock-icon svg{width:21px}.clock-line time{font-size:21px}.date-line{font-size:10px}.hospital-brand{gap:8px}.brand-label{font-size:7px}.brand-copy h1{font-size:16px}.brand-copy p{font-size:8px}.brand-logo{width:37px;height:37px;border-radius:11px}.brand-logo svg{width:21px}.dashboard-grid{display:flex;flex-direction:column}.queue-column{display:grid;grid-template-columns:1fr 1fr;gap:8px}.queue-card{min-height:180px}.queue-card-head{min-height:48px;padding:0 9px}.head-title{gap:5px}.head-title h2{font-size:9px;letter-spacing:.025em}.small-icon{width:24px;height:24px}.small-icon svg{width:15px}.recall{width:25px;height:25px}.recall svg{width:15px}.queue-card-body{padding:12px 5px}.service-label{font-size:8px;letter-spacing:.09em}.queue-number{font-size:clamp(31px,9vw,50px)}.customer-card .queue-number{font-size:clamp(27px,7.8vw,42px)}.counter-line{font-size:8px;margin-top:12px}.queue-footnote{grid-column:1 / -1;font-size:9px}.promo-panel{min-height:320px}.media-panel{height:300px;flex:none;padding:12px}.media-heading h2{font-size:11px}.info-footer{gap:10px;padding:12px 10px}.footer-hospital,.footer-item{font-size:9px;margin:0 4px}.footer-item{white-space:normal}.footer-item svg{width:14px;height:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+.info-footer{display:block;height:58px;min-height:58px;padding:0;overflow:hidden;background:var(--teal);border-radius:13px;box-shadow:0 5px 14px #276f6b22;color:#fff}
+.ticker-viewport{width:100%;height:100%;overflow:hidden;display:flex;align-items:center}
+.ticker-track{display:flex;align-items:center;width:max-content;height:100%;animation:ticker-right 52s linear infinite;will-change:transform}
+.ticker-group{box-sizing:border-box;display:flex;flex:none;align-items:center;justify-content:space-around;gap:22px;width:max-content;min-width:100vw;height:100%;padding:0 38px}
+.ticker-item{display:inline-flex;align-items:center;gap:10px;flex:none;color:#fff;text-decoration:none;white-space:nowrap;font-size:12px;line-height:1.2}
+.ticker-item:hover{text-decoration:underline;text-underline-offset:3px}
+.ticker-item svg{width:19px;height:19px;flex:none;fill:none;stroke:#e0fffa;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ticker-message{display:inline-flex;align-items:baseline;gap:5px}
+.ticker-message strong{font-weight:700;color:#fff}
+.ticker-message>span{font-weight:500;color:#edfffc}
+.ticker-emphasis .ticker-item svg,.ticker-emphasis svg{color:var(--yellow);stroke:#ffe18a}
+.ticker-emphasis .ticker-message strong{color:#ffe18a}
+.ticker-separator{flex:none;color:#b8e5dc;font-size:16px}
+@keyframes ticker-right{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(min-width:1500px){.info-footer{height:64px;min-height:64px;padding:0}.ticker-item{font-size:13px}.ticker-group{gap:26px;padding:0 46px}}
+@media(max-width:650px){.info-footer{height:48px;min-height:48px;padding:0}.ticker-track{animation-duration:42s}.ticker-group{gap:16px;padding:0 24px}.ticker-item{gap:7px;font-size:10px}.ticker-item svg{width:16px;height:16px}.ticker-separator{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation-duration:120s}}
+.video-screen{position:relative}
+.video-toggle{position:absolute;left:18px;bottom:18px;width:54px;height:54px;border:1px solid #ffffffb5;border-radius:50%;display:grid;place-items:center;padding:0;background:#173b37c9;color:#fff;box-shadow:0 5px 22px #0005;cursor:pointer;opacity:1;visibility:visible;transition:opacity .28s ease,background-color .2s ease,visibility .28s ease;backdrop-filter:blur(4px)}
+.video-toggle:hover{background:#276f6be8}
+.video-toggle:focus-visible{outline:3px solid #ffc329;outline-offset:4px}
+.video-toggle svg{width:27px;height:27px;fill:currentColor;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.video-toggle .pause-icon{display:none}
+.video-toggle.is-paused .play-icon{display:block}
+.video-toggle.is-paused .pause-icon{display:none}
+.video-toggle:not(.is-paused) .play-icon{display:none}
+.video-toggle:not(.is-paused) .pause-icon{display:block}
+.video-toggle.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+@media(max-width:650px){.video-toggle{left:12px;bottom:12px;width:46px;height:46px}.video-toggle svg{width:21px;height:21px}}
+@media(prefers-reduced-motion:reduce){.video-toggle{transition:none}}
+/* Area video memakai seluruh panel seperti area promosi; rasio file dijaga di dalam area tersebut. */
+.video-screen{flex:1;min-height:0;width:100%;height:auto;background:#10201e}
+.video-screen video{display:block;width:100%;height:100%;object-fit:contain;background:#10201e}
+.promo-slide{background-size:contain;background-repeat:no-repeat;background-color:var(--teal-light)}
+@media(max-width:650px){.media-panel{height:300px;min-height:300px}.video-screen{flex:1}}
+
+/* Fit the complete display dashboard inside a landscape monitor viewport. */
+@media(min-width:1051px){
+    html,body{height:100%;overflow:hidden}
+    .display-shell{height:100vh;height:100svh;min-height:0;padding-top:0}
+    .topbar{flex:none;min-height:clamp(64px,9vh,96px)}
+    .dashboard-grid{min-height:0;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.1fr);container-type:size}
+    .queue-column{display:flex;flex-direction:column;gap:14px}
+    .queue-hospital-name{flex:none;margin:0 0 2px;color:var(--teal-dark);font:800 clamp(17px,1.5vw,25px)/1.15 Manrope,sans-serif;letter-spacing:.04em;text-align:center}
+    .queue-card{min-height:0}
+    .promo-panel{justify-self:center;align-self:center;width:auto;height:100%;max-width:100%;aspect-ratio:9 / 16}
+    .promo-slide{background-size:cover}
+    .media-panel{position:relative;padding:0;background:#10201e}
+    .media-heading{position:absolute;z-index:2;top:14px;left:14px;right:14px;min-height:0;padding:0;background:#ffffffdf;border-radius:9px;padding:6px 9px}
+    .video-screen{flex:none;align-self:center;width:auto;max-width:100%;height:100%;aspect-ratio:9 / 16;margin-block:auto;border-radius:0}
+}
+@supports(width:1cqh){
+    @media(min-width:1051px){
+        .promo-panel{width:min(100%,56.25cqh);height:auto;max-height:100%}
+        .video-screen{width:min(100%,56.25cqh);height:auto;max-height:100%}
+    }
+}
+@media(max-width:650px){.queue-hospital-name{grid-column:1 / -1;margin:0 0 2px;text-align:left;font-size:14px}}
+:root{--teal:#A0D6B4;--teal-light:#eaf5ed}
+.brand-logo{box-shadow:0 5px 12px #a0d6b433}
+.brand-logo svg{fill:var(--teal-dark)}
+.promo-panel{background:var(--teal-light)}
+.teal-head{color:#193d2b}
+.teal-head .recall{color:#193d2b;background:#ffffff70}
+.info-footer{color:#193d2b}
+.ticker-item{color:#193d2b}
+.ticker-item svg{stroke:#276f6b}
+.ticker-message strong{color:#193d2b}
+.ticker-message>span{color:#254a36}
+.ticker-emphasis .ticker-message strong{color:#705400}
+.ticker-emphasis svg{stroke:#705400}
+.ticker-separator{color:#426f52}
+.status-dot,.live-dot{background:#4d805d;box-shadow:0 0 0 3px #a0d6b433}
