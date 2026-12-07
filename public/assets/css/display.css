@@ -78,3 +78,6 @@
 .ticker-emphasis svg{stroke:#705400}
 .ticker-separator{color:#426f52}
 .status-dot,.live-dot{background:#4d805d;box-shadow:0 0 0 3px #a0d6b433}
+.called-patient{max-width:100%;margin:12px 0 0;color:var(--ink);font:700 clamp(11px,1vw,17px)/1.25 Manrope,sans-serif;text-align:center}
+.called-clinic{max-width:100%;margin:5px 0 0;color:var(--teal-dark);font-size:clamp(10px,.8vw,13px);font-weight:600;text-align:center}
+@media(max-width:650px){.called-patient{font-size:11px}.called-clinic{font-size:9px}}

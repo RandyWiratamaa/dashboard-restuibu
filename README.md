@@ -19,4 +19,8 @@ Masuk ke dalam directory
 
 ## Dashboard Pemanggil Petugas
 > Buka `/pemanggil/poliklinik` untuk petugas poliklinik dan `/pemanggil/administrasi` untuk petugas administrasi.
-> Antrean poliklinik diambil dari `antripoli` dan `reg_periksa`, sedangkan administrasi diambil dari `antriloketcetak`, masing-masing berdasarkan tanggal hari ini. Posisi pemanggilan disimpan di browser petugas.
+> Antrean poliklinik diambil dari `antripoli` dan `reg_periksa`, sedangkan administrasi diambil dari `antriloketcetak`, masing-masing berdasarkan tanggal hari ini. Posisi pemanggilan disimpan di browser petugas dan event panggilan diteruskan ke display melalui file cache Laravel. Voice tidak diputar di panel petugas.
+
+## Display Informasi Antrean
+> Buka `/display-antrean` untuk menampilkan nomor antrean yang sedang dipanggil, nama pasien, dan poliklinik. Panggilan baru dibacakan melalui voice browser.
+> File cache harus dapat ditulis oleh aplikasi; jika aplikasi berjalan di beberapa server, gunakan penyimpanan cache file yang sama agar panggilan diterima oleh display.

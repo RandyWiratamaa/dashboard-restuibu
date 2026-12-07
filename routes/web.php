@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DisplayController;
 use App\Http\Controllers\QueueCallController;
 use App\Http\Controllers\QueueTicketController;
 use Illuminate\Support\Facades\Route;
@@ -9,7 +10,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::view('/display-antrean', 'display-antrean')->name('display-antrean');
+Route::get('/display-antrean', [DisplayController::class, 'index'])->name('display-antrean');
+Route::get('/display-antrean/status', [DisplayController::class, 'status'])
+    ->name('display-antrean.status');
 
 Route::get('/antrianpoli', [QueueTicketController::class, 'index'])->name('antrianpoli');
 Route::post('/antrianpoli/registrasi', [QueueTicketController::class, 'register'])
@@ -27,4 +30,7 @@ Route::get('/pemanggil/administrasi', [QueueCallController::class, 'administrati
 Route::get('/pemanggil/{code}/status', [QueueCallController::class, 'status'])
     ->whereIn('code', ['P', 'A'])
     ->name('pemanggil.status');
+Route::post('/pemanggil/{code}/publish', [QueueCallController::class, 'publish'])
+    ->whereIn('code', ['P', 'A'])
+    ->name('pemanggil.publish');
 Route::get('/jadwaloperasi', [DashboardController::class, 'jadwal_operasi'])->name('jadwaloperasi');

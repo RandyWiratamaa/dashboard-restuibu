@@ -8,10 +8,8 @@ const waitingList = document.getElementById('waiting-list');
 const callNextButton = document.getElementById('call-next');
 const recallButton = document.getElementById('recall-current');
 const statusMessage = document.getElementById('caller-status');
-const instruction = dashboard.dataset.instruction;
+const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
 let latestSnapshot = null;
-
-const femaleVoiceName = /female|woman|girl|gadis|perempuan|putri|wanita|zira|aria|jenny|samantha|susan|hazel|sonia|ava/i;
 
 function ticketNumber(ticket) {
     return typeof ticket === 'string' ? ticket : ticket.number;
@@ -72,45 +70,6 @@ function renderSnapshot(snapshot) {
     });
 }
 
-function selectVoice() {
-    const voices = window.speechSynthesis.getVoices();
-    const indonesianVoices = voices.filter((voice) => voice.lang.toLowerCase().startsWith('id'));
-
-    return indonesianVoices.find((voice) => femaleVoiceName.test(voice.name))
-        || indonesianVoices[0]
-        || null;
-}
-
-function announce(ticket, instruction) {
-    const number = ticketNumber(ticket);
-    const text = typeof ticket === 'string'
-        ? `Nomor antrean ${number.replace('-', ' ').split('').join(' ')}. ${instruction}.`
-        : `Pasien dengan nama ${ticket.patient_name} dengan nomor antrian ${number} silahkan menuju ke ${ticket.clinic_name}`;
-
-    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-        statusMessage.textContent = text;
-        return;
-    }
-
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'id-ID';
-    utterance.rate = 0.9;
-
-    const voice = selectVoice();
-    if (voice) {
-        utterance.voice = voice;
-    }
-
-    if (!voice) {
-        statusMessage.textContent = 'Voice Bahasa Indonesia tidak ditemukan; browser memakai suara bawaan perangkat.';
-    } else if (!femaleVoiceName.test(voice.name)) {
-        statusMessage.textContent = 'Voice wanita Bahasa Indonesia tidak ditemukan; memakai voice Bahasa Indonesia yang tersedia.';
-    }
-
-    window.speechSynthesis.speak(utterance);
-}
-
 async function loadSnapshot() {
     try {
         const response = await fetch(dashboard.dataset.statusUrl, {
@@ -128,19 +87,38 @@ async function loadSnapshot() {
     }
 }
 
-function announceCurrent() {
+function publishCurrentCall() {
     const number = currentNumber.textContent;
     if (!number || number === '—') {
         return;
     }
 
-    const currentTicket = latestSnapshot.tickets.find((ticket) => ticketNumber(ticket) === number);
-    if (!currentTicket) {
-        return;
-    }
+    publishCall(number);
+}
 
-    announce(currentTicket, instruction);
-    statusMessage.textContent = `Memanggil ${number}.`;
+async function publishCall(number) {
+    statusMessage.textContent = `Mengirim panggilan ${number} ke display...`;
+
+    try {
+        const response = await fetch(dashboard.dataset.publishUrl, {
+            method: 'POST',
+            headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrfToken,
+            },
+            body: JSON.stringify({ number }),
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || 'Panggilan tidak dapat dikirim ke display.');
+        }
+
+        statusMessage.textContent = `Panggilan ${number} dikirim ke display.`;
+    } catch (error) {
+        statusMessage.textContent = error.message || 'Panggilan tidak dapat dikirim ke display.';
+    }
 }
 
 callNextButton.addEventListener('click', () => {
@@ -162,9 +140,9 @@ callNextButton.addEventListener('click', () => {
     localStorage.setItem(`${key}:current`, nextNumber);
     localStorage.setItem(`${key}:called-at`, calledAt);
     renderSnapshot(latestSnapshot);
-    announceCurrent();
+    publishCurrentCall();
 });
-recallButton.addEventListener('click', announceCurrent);
+recallButton.addEventListener('click', publishCurrentCall);
 
 loadSnapshot().catch((error) => {
     statusMessage.textContent = error.message || 'Gagal memuat status antrean.';

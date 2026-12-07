@@ -2,18 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class QueueCallController extends Controller
 {
     private const SERVICES = [
         'P' => [
             'name' => 'Poliklinik',
-            'instruction' => 'Silakan menuju ruang poliklinik',
         ],
         'A' => [
             'name' => 'Administrasi',
-            'instruction' => 'Silakan menuju loket administrasi',
         ],
     ];
 
@@ -34,6 +35,45 @@ class QueueCallController extends Controller
         return response()->json($this->queueSnapshot($code));
     }
 
+    public function publish(Request $request, string $code)
+    {
+        $this->service($code);
+        $data = $request->validate([
+            'number' => 'required|string|max:20',
+        ]);
+        $tickets = collect($this->queueSnapshot($code)['tickets']);
+        $ticket = $tickets->first(function ($candidate) use ($code, $data) {
+            $number = $code === 'P' ? $candidate['number'] : $candidate;
+
+            return $number === $data['number'];
+        });
+
+        if ($ticket === null) {
+            return response()->json([
+                'message' => 'Nomor antrean tidak ditemukan untuk hari ini.',
+            ], 422);
+        }
+
+        $now = now('Asia/Jakarta');
+        $call = [
+            'event_id' => (string) Str::uuid(),
+            'service_code' => $code,
+            'number' => $code === 'P' ? $ticket['number'] : $ticket,
+            'patient_name' => $code === 'P' ? $ticket['patient_name'] : null,
+            'clinic_name' => $code === 'P' ? $ticket['clinic_name'] : null,
+            'called_at' => $now->format('H:i:s'),
+            'published_at' => $now->timestamp,
+        ];
+
+        Cache::store('file')->put(
+            "display-call:{$now->toDateString()}:{$code}",
+            $call,
+            $now->copy()->endOfDay()
+        );
+
+        return response()->json(['call' => $call]);
+    }
+
     private function dashboard(string $code)
     {
         $service = $this->service($code);
@@ -43,6 +83,7 @@ class QueueCallController extends Controller
             'serviceCode' => $code,
             'snapshot' => $this->queueSnapshot($code),
             'statusUrl' => route('pemanggil.status', ['code' => $code]),
+            'publishUrl' => route('pemanggil.publish', ['code' => $code]),
         ]);
     }
 

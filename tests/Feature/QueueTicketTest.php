@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
@@ -167,6 +168,9 @@ class QueueTicketTest extends TestCase
     public function test_staff_dashboards_only_list_their_own_tickets_from_today(): void
     {
         $this->travelTo(now('Asia/Jakarta')->setDate(2026, 12, 5)->setTime(10, 0));
+        Cache::store('file')->forget('display-call:2026-12-05:P');
+        Cache::store('file')->forget('display-call:2026-12-05:A');
+
         DB::table('antriloketcetak')->insert([
             ['tanggal' => '2026-12-04', 'jam' => '08:00:00', 'nomor' => 'A-01'],
             ['tanggal' => '2026-12-05', 'jam' => '08:02:00', 'nomor' => 'A-01'],
@@ -229,6 +233,38 @@ class QueueTicketTest extends TestCase
             ->assertOk()
             ->assertJsonPath('tickets', ['A-01']);
 
+        $this->get('/display-antrean')
+            ->assertOk()
+            ->assertSee('data-call-status-url', false)
+            ->assertSee('called-number-P', false)
+            ->assertSee('called-number-A', false);
+
+        $this->get('/display-antrean/status')
+            ->assertOk()
+            ->assertJsonPath('calls.P', null)
+            ->assertJsonPath('calls.A', null);
+
+        $this->postJson('/pemanggil/P/publish', ['number' => 'P-01'])
+            ->assertOk()
+            ->assertJsonPath('call.number', 'P-01');
+        $this->postJson('/pemanggil/A/publish', ['number' => 'A-01'])
+            ->assertOk()
+            ->assertJsonPath('call.number', 'A-01');
+
+        $this->get('/display-antrean/status')
+            ->assertOk()
+            ->assertJsonPath('calls.P.number', 'P-01')
+            ->assertJsonPath('calls.P.patient_name', 'Pasien Uji')
+            ->assertJsonPath('calls.P.clinic_name', 'Poliklinik Kandungan')
+            ->assertJsonPath('calls.A.number', 'A-01');
+
+        $this->assertDatabaseHas('antripoli', [
+            'no_rawat' => '2026/12/05/000001',
+            'status' => '0',
+        ]);
         $this->assertFalse(Schema::hasColumn('antriloketcetak', 'dipanggil_at'));
+
+        Cache::store('file')->forget('display-call:2026-12-05:P');
+        Cache::store('file')->forget('display-call:2026-12-05:A');
     }
 }

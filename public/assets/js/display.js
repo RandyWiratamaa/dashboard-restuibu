@@ -191,3 +191,86 @@ videoElement.play().catch(() => {
     // Browser blocks autoplay with sound: leave the temporary Play button available for a user click.
     showVideoToggle();
 });
+
+const callDisplay = document.querySelector('[data-call-status-url]');
+const callDisplayVoicePattern = /female|woman|girl|gadis|perempuan|putri|wanita|zira|aria|jenny|samantha|susan|hazel|sonia|ava/i;
+
+function speakDisplayCall(call) {
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+        return;
+    }
+
+    const text = call.patient_name && call.clinic_name
+        ? `Pasien dengan nama ${call.patient_name} dengan nomor antrian ${call.number} silahkan menuju ke ${call.clinic_name}`
+        : `Nomor antrean ${call.number.replace('-', ' ')}. Silakan menuju loket administrasi.`;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'id-ID';
+    utterance.rate = 0.9;
+
+    const voices = window.speechSynthesis.getVoices();
+    const indonesianVoices = voices.filter((voice) => voice.lang.toLowerCase().startsWith('id'));
+    const voice = indonesianVoices.find((candidate) => callDisplayVoicePattern.test(candidate.name))
+        || indonesianVoices[0];
+    if (voice) {
+        utterance.voice = voice;
+    }
+
+    window.speechSynthesis.speak(utterance);
+}
+
+function renderDisplayCall(code, call, ticketDate) {
+    const numberElement = document.getElementById(`called-number-${code}`);
+    const patientElement = document.getElementById(`called-patient-${code}`);
+    const clinicElement = document.getElementById(`called-clinic-${code}`);
+    const statusElement = document.getElementById(`call-status-${code}`);
+
+    if (!call) {
+        numberElement.textContent = '—';
+        patientElement.textContent = '';
+        clinicElement.textContent = '';
+        statusElement.textContent = 'Belum ada panggilan';
+        return;
+    }
+
+    numberElement.textContent = call.number;
+    patientElement.textContent = call.patient_name || '';
+    clinicElement.textContent = call.clinic_name || '';
+    statusElement.textContent = code === 'P'
+        ? `Silakan menuju ${call.clinic_name}`
+        : 'Silakan menuju loket administrasi';
+
+    const announcedKey = `display-call-announced:${ticketDate}:${code}`;
+    if (localStorage.getItem(announcedKey) === call.event_id) {
+        return;
+    }
+
+    localStorage.setItem(announcedKey, call.event_id);
+    if (Date.now() / 1000 - call.published_at <= 60) {
+        speakDisplayCall(call);
+    }
+}
+
+async function loadDisplayCalls() {
+    try {
+        const response = await fetch(callDisplay.dataset.callStatusUrl, {
+            headers: { Accept: 'application/json' },
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || 'Gagal memuat panggilan antrean.');
+        }
+
+        renderDisplayCall('P', result.calls.P, result.ticket_date);
+        renderDisplayCall('A', result.calls.A, result.ticket_date);
+    } catch (error) {
+        document.getElementById('call-status-P').textContent = 'Status panggilan tidak tersedia';
+        document.getElementById('call-status-A').textContent = 'Status panggilan tidak tersedia';
+        console.error(error);
+    }
+}
+
+if (callDisplay) {
+    loadDisplayCalls();
+    window.setInterval(loadDisplayCalls, 2000);
+}

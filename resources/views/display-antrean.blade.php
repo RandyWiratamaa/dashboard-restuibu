@@ -9,16 +9,16 @@
 </head>
 <body>
 <div class="display-shell">
-    <main class="dashboard-grid">
+    <main class="dashboard-grid" data-call-status-url="{{ $statusUrl }}">
         <section class="queue-column" aria-label="Informasi antrean">
             <h1 class="queue-hospital-name">RS RESTU IBU</h1>
             <article class="queue-card">
-                <header class="queue-card-head teal-head"><div class="head-title"><span class="small-icon"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6M9 12h6M9 15h3"/></svg></span><h2>NOMOR ANTREAN</h2></div><span class="recall" aria-label="Panggil ulang"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.7-2L20 9M4 15l2.7 2a7 7 0 0 0 11.7-2"/></svg></span></header>
-                <div class="queue-card-body"><p class="service-label">SEDANG DILAYANI</p><div class="queue-number">A-015</div><div class="counter-line"><span class="status-dot"></span>Silakan menuju loket pelayanan</div></div>
+                <header class="queue-card-head teal-head"><div class="head-title"><span class="small-icon"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6M9 12h6M9 15h3"/></svg></span><h2>POLIKLINIK</h2></div><span class="recall" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13H3v4h4v-5H4zm16 0h1v4h-4v-5h3"/></svg></span></header>
+                <div class="queue-card-body"><p class="service-label">SEDANG DIPANGGIL</p><div class="queue-number" id="called-number-P">—</div><p class="called-patient" id="called-patient-P"></p><p class="called-clinic" id="called-clinic-P"></p><div class="counter-line"><span class="status-dot"></span><span id="call-status-P">Belum ada panggilan</span></div></div>
             </article>
             <article class="queue-card customer-card">
-                <header class="queue-card-head navy-head"><div class="head-title"><span class="small-icon"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13H3v4h4v-5H4zm16 0h1v4h-4v-5h3M17 19c-1 1-2.5 1.5-5 1.5"/></svg></span><h2>CUSTOMER SERVICE</h2></div><span class="recall" aria-label="Panggil ulang"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.7-2L20 9M4 15l2.7 2a7 7 0 0 0 11.7-2"/></svg></span></header>
-                <div class="queue-card-body"><p class="service-label">LAYANAN INFORMASI &amp; BPJS</p><div class="queue-number">CS-004</div><div class="counter-line"><span class="status-dot navy-dot"></span>Silakan menuju meja informasi</div></div>
+                <header class="queue-card-head navy-head"><div class="head-title"><span class="small-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/></svg></span><h2>ADMINISTRASI</h2></div><span class="recall" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6M9 12h6M9 15h3"/></svg></span></header>
+                <div class="queue-card-body"><p class="service-label">SEDANG DIPANGGIL</p><div class="queue-number" id="called-number-A">—</div><p class="called-patient" id="called-patient-A"></p><p class="called-clinic" id="called-clinic-A"></p><div class="counter-line"><span class="status-dot navy-dot"></span><span id="call-status-A">Belum ada panggilan</span></div></div>
             </article>
         </section>
 
@@ -37,6 +37,6 @@
     </footer>
 </div>
 <script>window.DISPLAY_ASSET_BASE = @json(asset('assets') . '/');</script>
-<script src="{{ asset('assets/js/display.js') }}?v=8" defer></script>
+<script src="{{ asset('assets/js/display.js') }}?v=9" defer></script>
 </body>
 </html>

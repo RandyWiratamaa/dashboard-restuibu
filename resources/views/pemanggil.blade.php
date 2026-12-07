@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#eaf5ed">
     <title>Pemanggil {{ $service['name'] }} — RS Restu Ibu</title>
     <link rel="stylesheet" href="{{ asset('assets/css/pemanggil.css') }}?v=2">
@@ -11,8 +12,8 @@
 <main class="caller-dashboard" data-caller-dashboard
     data-service-code="{{ $serviceCode }}"
     data-service-name="{{ $service['name'] }}"
-    data-instruction="{{ $service['instruction'] }}"
-    data-status-url="{{ $statusUrl }}">
+    data-status-url="{{ $statusUrl }}"
+    data-publish-url="{{ $publishUrl }}">
     <header class="caller-header">
         <a href="{{ url('/') }}" class="back-link">← Dashboard utama</a>
         <span class="eyebrow">PANEL PETUGAS</span>
@@ -54,6 +55,6 @@
         </aside>
     </section>
 </main>
-<script src="{{ asset('assets/js/pemanggil.js') }}?v=10" defer></script>
+<script src="{{ asset('assets/js/pemanggil.js') }}?v=12" defer></script>
 </body>
 </html>
