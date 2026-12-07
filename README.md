@@ -10,22 +10,23 @@ Masuk ke dalam directory
 **Copy File** *.env.example* **menjadi** *.env*
 **Sesuaikan database dengan database Khanza**
 
-# DASHBOARD ANTRIAN
-## Poliklinik
+## FITUR DASHBOARD ANTRIAN
+
+### Poliklinik
 > Registrasi Mandiri bagi pasien umum / BPJS / Asuransi Lainnya yang sudah terdaftar di RS Restu Ibu
 
-## Administrasi
+### Administrasi
 > Mengambil nomor antrean bagi pasien yang baru pertama kali (Pasien Baru) ke RS Restu Ibu
 
-## Check-in Mobile JKN
+### Check-in Mobile JKN
 > Menu untuk pasien yang sudah mengambil nomor antrean / Surat Kontrol pada Mobile JKN
 
-## Dashboard Pemanggil Petugas
-- > Buka `/pemanggil/poliklinik` untuk petugas poliklinik dan `/pemanggil/administrasi` untuk petugas administrasi.
+### Dashboard Pemanggil Petugas
+> Buka `/pemanggil/poliklinik` untuk petugas poliklinik dan `/pemanggil/administrasi` untuk petugas administrasi.
 
-- > Antrean poliklinik diambil dari `antripoli` dan `reg_periksa`, sedangkan administrasi diambil dari `antriloketcetak`, masing-masing berdasarkan tanggal hari ini. Posisi pemanggilan disimpan di browser petugas dan event panggilan diteruskan ke display melalui file cache Laravel. Voice tidak diputar di panel petugas.
+> Antrean poliklinik diambil dari `antripoli` dan `reg_periksa`, sedangkan administrasi diambil dari `antriloketcetak`, masing-masing berdasarkan tanggal hari ini. Posisi pemanggilan disimpan di browser petugas dan event panggilan diteruskan ke display melalui file cache Laravel. Voice tidak diputar di panel petugas.
 
-## Display Informasi Antrean
+### Display Informasi Antrean
 > Buka `/display-antrean` untuk menampilkan nomor antrean yang sedang dipanggil, nama pasien, dan poliklinik. Panggilan baru dibacakan melalui voice browser.
 
 > File cache harus dapat ditulis oleh aplikasi; jika aplikasi berjalan di beberapa server, gunakan penyimpanan cache file yang sama agar panggilan diterima oleh display.
