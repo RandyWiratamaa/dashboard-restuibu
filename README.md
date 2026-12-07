@@ -1,3 +1,7 @@
+## Alur
+``https://app.diagrams.net/#G1e61DwQuwLDjSLsnVTjfLE3VwIkv5DWqj#%7B%22pageId%22%3A%224TZBgPNMWhUiqQSX_QKz%22%7D``
+
+
 ## Installasi 
 **Clone Repositories**
 ``git clone https://github.com/RandyWiratamaa/dashboard-restuibu``
@@ -24,3 +28,4 @@ Masuk ke dalam directory
 ## Display Informasi Antrean
 > Buka `/display-antrean` untuk menampilkan nomor antrean yang sedang dipanggil, nama pasien, dan poliklinik. Panggilan baru dibacakan melalui voice browser.
 > File cache harus dapat ditulis oleh aplikasi; jika aplikasi berjalan di beberapa server, gunakan penyimpanan cache file yang sama agar panggilan diterima oleh display.
+
