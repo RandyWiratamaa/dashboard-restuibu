@@ -48,7 +48,7 @@
             </a>
             <a class="app-card" href="{{ url('/jadwaloperasi') }}">
                 <span class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3m-3 3h7"/></svg></span>
-                <span class="app-copy"><strong>Jadwal Operasi</strong><span>Lihat jadwal operasi, dokter operator, dan ruang operasi.</span><small>BUKA APLIKASI <b>↗</b></small></span>
+                <span class="app-copy"><strong>Jadwal dan Ketersediaan Ruangan</strong><span>Lihat jadwal operasi, dokter operator, dan ruang operasi.</span><small>BUKA APLIKASI <b>↗</b></small></span>
                 <span class="app-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             </a>
         </div>

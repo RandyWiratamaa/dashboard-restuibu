@@ -28,7 +28,17 @@
         </section>
 
         <section class="media-panel panel" aria-label="Video informasi">
-            <div class="video-screen" id="video-screen"><video id="education-video" autoplay loop playsinline preload="auto" aria-label="Video edukasi dan informasi rumah sakit"></video><button class="video-toggle" id="video-toggle" type="button" aria-label="Putar video" title="Putar video"><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg><svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></svg></button></div>
+            <div class="video-screen" id="video-screen">
+                <video id="education-video" autoplay loop playsinline preload="auto" aria-label="Video edukasi dan informasi rumah sakit"></video>
+                <button class="video-toggle" id="video-toggle" type="button" aria-label="Putar video" title="Putar video">
+                    <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m8 5 12 7-12 7z"/>
+                    </svg>
+                    <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5h3v14H8zM15 5h3v14h-3z"/>
+                    </svg>
+                </button>
+            </div>
         </section>
     </main>
 

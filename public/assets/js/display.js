@@ -1,9 +1,9 @@
 /* Ganti path media di sini saat file sudah tersedia pada folder public/assets. */
 const DISPLAY_MEDIA = {
     photos: [
-        'images/promosi-1.jfif',
-        'images/promosi-2.jfif',
-        'images/promosi-3.png',
+        'images/foto2.jpg',
+        'images/foto3.png',
+        'images/info-bpjs01.jpg',
     ],
     video: 'videos/videoedukasi.mp4',
     photoPlaceholder: 'images/promo-placeholder.svg',
