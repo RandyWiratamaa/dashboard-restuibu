@@ -194,15 +194,28 @@ videoElement.play().catch(() => {
 
 const callDisplay = document.querySelector('[data-call-status-url]');
 const callDisplayVoicePattern = /female|woman|girl|gadis|perempuan|putri|wanita|zira|aria|jenny|samantha|susan|hazel|sonia|ava/i;
+const speechButton = document.getElementById('enable-queue-speech');
+const pendingSpeechCalls = new Map();
+let queueSpeechEnabled = false;
 
-function speakDisplayCall(call) {
+function enableQueueSpeech() {
     if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+        if (speechButton) {
+            speechButton.textContent = 'Browser TV tidak mendukung suara';
+            speechButton.disabled = true;
+        }
         return;
     }
 
-    const text = call.patient_name && call.clinic_name
-        ? `Pasien dengan nama ${call.patient_name} dengan nomor antrian ${call.number} silahkan menuju ke ${call.clinic_name}`
-        : `Nomor antrean ${call.number.replace('-', ' ')}. Silakan menuju loket administrasi.`;
+    queueSpeechEnabled = true;
+    window.speechSynthesis.getVoices();
+    if (speechButton) speechButton.hidden = true;
+    pendingSpeechCalls.forEach(({ key, text, eventId }) => speakDisplayCall(key, text, eventId));
+    pendingSpeechCalls.clear();
+}
+
+function speakDisplayCall(key, text, eventId) {
+    if (!queueSpeechEnabled) return;
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'id-ID';
     utterance.rate = 0.9;
@@ -215,7 +228,14 @@ function speakDisplayCall(call) {
         utterance.voice = voice;
     }
 
+    localStorage.setItem(key, eventId);
     window.speechSynthesis.speak(utterance);
+}
+
+if (speechButton) {
+    speechButton.addEventListener('click', enableQueueSpeech);
+    // A click on the existing video control also counts as the TV remote's user gesture.
+    videoToggle.addEventListener('click', enableQueueSpeech);
 }
 
 function renderDisplayCall(code, call, ticketDate) {
@@ -244,9 +264,15 @@ function renderDisplayCall(code, call, ticketDate) {
         return;
     }
 
-    localStorage.setItem(announcedKey, call.event_id);
     if (Date.now() / 1000 - call.published_at <= 60) {
-        speakDisplayCall(call);
+        const text = call.patient_name && call.clinic_name
+            ? `Pasien dengan nama ${call.patient_name} dengan nomor antrian ${call.number} silahkan menuju ke ${call.clinic_name}`
+            : `Nomor antrean ${call.number.replace('-', ' ')}. Silakan menuju loket administrasi.`;
+        if (queueSpeechEnabled) {
+            speakDisplayCall(announcedKey, text, call.event_id);
+        } else {
+            pendingSpeechCalls.set(announcedKey, { key: announcedKey, text, eventId: call.event_id });
+        }
     }
 }
 

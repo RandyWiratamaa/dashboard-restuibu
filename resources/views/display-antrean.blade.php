@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4f8f7">
     <title>Display Informasi — RS Restu Ibu</title>
-    <link rel="stylesheet" href="{{ asset('assets/css/display.css') }}?v=16">
+    <link rel="stylesheet" href="{{ asset('assets/css/display.css') }}?v=17">
 </head>
 <body>
 <div class="display-shell">
@@ -46,7 +46,8 @@
         <div class="ticker-viewport"><div class="ticker-track" id="news-ticker"></div></div>
     </footer>
 </div>
+<button class="queue-speech-enable" id="enable-queue-speech" type="button">Aktifkan suara panggilan</button>
 <script>window.DISPLAY_ASSET_BASE = @json(asset('assets') . '/');</script>
-<script src="{{ asset('assets/js/display.js') }}?v=9" defer></script>
+<script src="{{ asset('assets/js/display.js') }}?v=10" defer></script>
 </body>
 </html>
