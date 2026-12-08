@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'edge_tts' => [
+        'voice' => env('EDGE_TTS_VOICE', 'id-ID-GadisNeural'),
+        'rate' => env('EDGE_TTS_RATE', '+0%'),
+        'timeout' => env('EDGE_TTS_TIMEOUT', 30),
+        'cache_ttl' => env('EDGE_TTS_CACHE_TTL', 86400),
+    ],
+
 ];

@@ -157,9 +157,20 @@ function showVideoToggle() {
     }, 2800);
 }
 
+function playVideo(onRejected = updateVideoToggle) {
+    try {
+        const playResult = videoElement.play();
+        if (playResult && typeof playResult.catch === 'function') {
+            playResult.catch(onRejected);
+        }
+    } catch (error) {
+        onRejected(error);
+    }
+}
+
 videoToggle.addEventListener('click', () => {
     if (videoElement.paused || videoElement.ended) {
-        videoElement.play().catch(() => updateVideoToggle());
+        playVideo();
     } else {
         videoElement.pause();
     }
@@ -187,55 +198,87 @@ videoToggle.addEventListener('blur', showVideoToggle);
 
 updateVideoToggle();
 showVideoToggle();
-videoElement.play().catch(() => {
+playVideo(() => {
     // Browser blocks autoplay with sound: leave the temporary Play button available for a user click.
     showVideoToggle();
 });
 
 const callDisplay = document.querySelector('[data-call-status-url]');
-const callDisplayVoicePattern = /female|woman|girl|gadis|perempuan|putri|wanita|zira|aria|jenny|samantha|susan|hazel|sonia|ava/i;
 const speechButton = document.getElementById('enable-queue-speech');
+const queueCallAudio = document.getElementById('queue-call-audio');
 const pendingSpeechCalls = new Map();
-let queueSpeechEnabled = false;
+const queuedSpeechKeys = new Set();
+const speechRetryAfter = new Map();
+let queueAudioEnabled = true;
+let queueAudioPlaying = false;
 
-function enableQueueSpeech() {
-    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-        if (speechButton) {
-            speechButton.textContent = 'Browser TV tidak mendukung suara';
-            speechButton.disabled = true;
-        }
+function enableQueueAudio() {
+    queueAudioEnabled = true;
+    if (speechButton) speechButton.hidden = true;
+    speechRetryAfter.clear();
+    playNextQueueAudio();
+    loadDisplayCalls();
+}
+
+async function playNextQueueAudio() {
+    if (!queueAudioEnabled || queueAudioPlaying || !pendingSpeechCalls.size) return;
+
+    const [key, announcement] = pendingSpeechCalls.entries().next().value;
+    if (Date.now() / 1000 - announcement.publishedAt > 60) {
+        pendingSpeechCalls.delete(key);
+        queuedSpeechKeys.delete(key);
+        playNextQueueAudio();
         return;
     }
 
-    queueSpeechEnabled = true;
-    window.speechSynthesis.getVoices();
-    if (speechButton) speechButton.hidden = true;
-    pendingSpeechCalls.forEach(({ key, text, eventId }) => speakDisplayCall(key, text, eventId));
-    pendingSpeechCalls.clear();
-}
+    queueAudioPlaying = true;
+    queueCallAudio.src = announcement.audioUrl;
 
-function speakDisplayCall(key, text, eventId) {
-    if (!queueSpeechEnabled) return;
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'id-ID';
-    utterance.rate = 0.9;
-
-    const voices = window.speechSynthesis.getVoices();
-    const indonesianVoices = voices.filter((voice) => voice.lang.toLowerCase().startsWith('id'));
-    const voice = indonesianVoices.find((candidate) => callDisplayVoicePattern.test(candidate.name))
-        || indonesianVoices[0];
-    if (voice) {
-        utterance.voice = voice;
+    try {
+        await new Promise((resolve, reject) => {
+            queueCallAudio.addEventListener('ended', resolve, { once: true });
+            queueCallAudio.addEventListener('error', () => reject(new Error('Gagal memutar audio panggilan.')), { once: true });
+            const playPromise = queueCallAudio.play();
+            if (playPromise) playPromise.catch(reject);
+        });
+        localStorage.setItem(key, announcement.eventId);
+        pendingSpeechCalls.delete(key);
+        queuedSpeechKeys.delete(key);
+        speechRetryAfter.delete(key);
+        if (speechButton) speechButton.hidden = true;
+    } catch (error) {
+        speechRetryAfter.set(key, Date.now() + 15000);
+        queueAudioEnabled = false;
+        if (speechButton) speechButton.hidden = false;
+        if (error.name === 'NotAllowedError') {
+            // The display browser requires a gesture; keep this call pending for the activation button.
+        } else {
+            pendingSpeechCalls.delete(key);
+            queuedSpeechKeys.delete(key);
+        }
+        console.error(error);
+    } finally {
+        queueAudioPlaying = false;
+        if (queueAudioEnabled) playNextQueueAudio();
     }
-
-    localStorage.setItem(key, eventId);
-    window.speechSynthesis.speak(utterance);
 }
 
 if (speechButton) {
-    speechButton.addEventListener('click', enableQueueSpeech);
-    // A click on the existing video control also counts as the TV remote's user gesture.
-    videoToggle.addEventListener('click', enableQueueSpeech);
+    speechButton.addEventListener('click', enableQueueAudio);
+    // A click on the existing video control also enables audio playback on TV browsers.
+    videoToggle.addEventListener('click', enableQueueAudio);
+}
+
+function enqueueQueueAudio(code, call, announcedKey) {
+    if (localStorage.getItem(announcedKey) === call.event_id || queuedSpeechKeys.has(announcedKey)) return;
+    if ((speechRetryAfter.get(announcedKey) || 0) > Date.now()) return;
+
+    const audioUrl = callDisplay.dataset.callSpeechUrlTemplate
+        .replace('__CODE__', encodeURIComponent(code))
+        .replace('__EVENT_ID__', encodeURIComponent(call.event_id));
+    pendingSpeechCalls.set(announcedKey, { audioUrl, eventId: call.event_id, publishedAt: call.published_at });
+    queuedSpeechKeys.add(announcedKey);
+    playNextQueueAudio();
 }
 
 function renderDisplayCall(code, call, ticketDate) {
@@ -265,14 +308,7 @@ function renderDisplayCall(code, call, ticketDate) {
     }
 
     if (Date.now() / 1000 - call.published_at <= 60) {
-        const text = call.patient_name && call.clinic_name
-            ? `Pasien dengan nama ${call.patient_name} dengan nomor antrian ${call.number} silahkan menuju ke ${call.clinic_name}`
-            : `Nomor antrean ${call.number.replace('-', ' ')}. Silakan menuju loket administrasi.`;
-        if (queueSpeechEnabled) {
-            speakDisplayCall(announcedKey, text, call.event_id);
-        } else {
-            pendingSpeechCalls.set(announcedKey, { key: announcedKey, text, eventId: call.event_id });
-        }
+        enqueueQueueAudio(code, call, announcedKey);
     }
 }
 

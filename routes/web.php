@@ -13,6 +13,9 @@ Route::get('/', function () {
 Route::get('/display-antrean', [DisplayController::class, 'index'])->name('display-antrean');
 Route::get('/display-antrean/status', [DisplayController::class, 'status'])
     ->name('display-antrean.status');
+Route::get('/display-antrean/speech/{code}/{eventId}', [DisplayController::class, 'speech'])
+    ->where('code', 'P|A')
+    ->name('display-antrean.speech');
 
 Route::get('/antrianpoli', [QueueTicketController::class, 'index'])->name('antrianpoli');
 Route::post('/antrianpoli/registrasi', [QueueTicketController::class, 'register'])

@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4f8f7">
     <title>Display Informasi — RS Restu Ibu</title>
-    <link rel="stylesheet" href="{{ asset('assets/css/display.css') }}?v=17">
+    <link rel="stylesheet" href="{{ asset('assets/css/display.css') }}?v=18">
 </head>
 <body>
 <div class="display-shell">
-    <main class="dashboard-grid" data-call-status-url="{{ $statusUrl }}">
+    <main class="dashboard-grid" data-call-status-url="{{ $statusUrl }}" data-call-speech-url-template="{{ route('display-antrean.speech', ['code' => '__CODE__', 'eventId' => '__EVENT_ID__']) }}">
         <section class="queue-column" aria-label="Informasi antrean">
             <h1 class="queue-hospital-name">RS RESTU IBU</h1>
             <article class="queue-card">
@@ -46,8 +46,9 @@
         <div class="ticker-viewport"><div class="ticker-track" id="news-ticker"></div></div>
     </footer>
 </div>
+<audio id="queue-call-audio" preload="none"></audio>
 <button class="queue-speech-enable" id="enable-queue-speech" type="button">Aktifkan suara panggilan</button>
 <script>window.DISPLAY_ASSET_BASE = @json(asset('assets') . '/');</script>
-<script src="{{ asset('assets/js/display.js') }}?v=10" defer></script>
+<script src="{{ asset('assets/js/display.js') }}?v=13" defer></script>
 </body>
 </html>

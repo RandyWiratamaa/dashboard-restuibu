@@ -35,24 +35,36 @@ class DashboardController extends Controller
             ->orderBy('jadwal.jam_mulai')
             ->get();
 
-        $rooms = DB::table('kamar')
+        $roomRows = DB::table('kamar')
             ->where('statusdata', '1')
             ->whereNotNull('kelas')
             ->whereRaw("TRIM(kelas) <> ''")
-            ->select('kelas')
-            ->selectRaw('COUNT(*) AS jumlah_kamar')
-            ->selectRaw("SUM(CASE WHEN UPPER(status) = 'KOSONG' THEN 1 ELSE 0 END) AS tersedia")
-            ->selectRaw("GROUP_CONCAT(DISTINCT trf_kamar ORDER BY trf_kamar SEPARATOR '|') AS tarif_kamar")
-            ->groupBy('kelas')
-            ->orderBy('kelas')
-            ->get()
-            ->map(function ($room) {
-                $room->harga = collect(explode('|', (string) $room->tarif_kamar))
-                    ->map(fn ($tarif) => 'Rp' . number_format((int) $tarif, 0, ',', '.'))
-                    ->implode(' / ');
+            ->get(['kelas', 'status', 'trf_kamar']);
 
-                return $room;
-            });
+        $rooms = $roomRows
+            ->groupBy('kelas')
+            ->map(function ($classRooms, $class) {
+                $tariffs = $classRooms->pluck('trf_kamar')
+                    ->filter(fn ($tariff) => $tariff !== null)
+                    ->unique()
+                    ->sort()
+                    ->values();
+
+                if ($tariffs->isEmpty()) {
+                    $tariffs->push('');
+                }
+
+                return (object) [
+                    'kelas' => $class,
+                    'jumlah_kamar' => $classRooms->count(),
+                    'tersedia' => $classRooms->filter(fn ($room) => strtoupper((string) $room->status) === 'KOSONG')->count(),
+                    'harga' => $tariffs
+                        ->map(fn ($tariff) => 'Rp' . number_format((int) $tariff, 0, ',', '.'))
+                        ->implode(' / '),
+                ];
+            })
+            ->sortBy('kelas')
+            ->values();
 
         return view('jadwaloperasi', compact('operations', 'doctors', 'rooms'));
     }
