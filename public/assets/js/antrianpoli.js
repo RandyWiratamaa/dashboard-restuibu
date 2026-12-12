@@ -109,6 +109,113 @@ medicalRecordCheck.addEventListener('click', async () => {
     }
 });
 
+const jknModal = document.getElementById('jkn-checkin-modal');
+const jknForm = document.getElementById('jkn-checkin-form');
+const jknCardNumber = document.getElementById('jkn-card-number');
+const jknStatus = document.getElementById('jkn-checkin-status');
+const jknSubmit = document.getElementById('jkn-checkin-submit');
+
+function setJknStatus(message, state = '') {
+    jknStatus.textContent = message;
+    jknStatus.className = `record-check-status${state ? ` is-${state}` : ''}`;
+}
+
+document.querySelector('[data-open-jkn-checkin]').addEventListener('click', () => {
+    setJknStatus('');
+    jknModal.showModal();
+    jknCardNumber.focus();
+});
+
+document.querySelector('[data-close-jkn-checkin]').addEventListener('click', () => jknModal.close());
+
+jknModal.addEventListener('click', (event) => {
+    if (event.target === jknModal) {
+        jknModal.close();
+    }
+});
+
+jknCardNumber.addEventListener('input', () => {
+    jknCardNumber.value = jknCardNumber.value.replace(/\D/g, '').slice(0, 13);
+    setJknStatus('');
+});
+
+jknModal.querySelector('.jkn-numpad').addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) {
+        return;
+    }
+
+    const value = jknCardNumber.value;
+    const start = jknCardNumber.selectionStart ?? value.length;
+    const end = jknCardNumber.selectionEnd ?? value.length;
+    let updatedValue = value;
+    let cursor = start;
+
+    if (button.dataset.jknDigit !== undefined && value.length < 13) {
+        updatedValue = `${value.slice(0, start)}${button.dataset.jknDigit}${value.slice(end)}`;
+        cursor = start + 1;
+    } else if (button.dataset.jknAction === 'clear') {
+        updatedValue = '';
+        cursor = 0;
+    } else if (button.dataset.jknAction === 'backspace') {
+        if (start !== end) {
+            updatedValue = `${value.slice(0, start)}${value.slice(end)}`;
+        } else if (start > 0) {
+            updatedValue = `${value.slice(0, start - 1)}${value.slice(end)}`;
+            cursor = start - 1;
+        }
+    } else {
+        return;
+    }
+
+    jknCardNumber.value = updatedValue;
+    jknCardNumber.focus();
+    jknCardNumber.setSelectionRange(cursor, cursor);
+    jknCardNumber.dispatchEvent(new Event('input', { bubbles: true }));
+});
+
+jknForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!jknCardNumber.reportValidity()) {
+        return;
+    }
+
+    jknSubmit.disabled = true;
+    jknSubmit.textContent = 'Memeriksa...';
+    setJknStatus('Memeriksa jadwal kunjungan...');
+
+    try {
+        const response = await fetch(jknForm.action, {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': jknForm.querySelector('input[name="_token"]').value,
+            },
+            body: JSON.stringify({ nomorkartu: jknCardNumber.value }),
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(response.status === 429
+                ? 'Terlalu banyak percobaan. Silakan coba kembali sebentar lagi.'
+                : result.errors?.nomorkartu?.[0] || result.message || 'Pemeriksaan Check-in JKN gagal.');
+        }
+
+        if (result.exists && result.redirect_url) {
+            window.location.assign(result.redirect_url);
+            return;
+        }
+
+        setJknStatus(result.message, 'error');
+    } catch (error) {
+        setJknStatus(error.message || 'Pemeriksaan Check-in JKN gagal.', 'error');
+    } finally {
+        jknSubmit.disabled = false;
+        jknSubmit.textContent = 'Periksa & Check-in';
+    }
+});
+
 function filterDoctors() {
     const clinicCode = clinicSelect.value;
     let hasDoctor = false;

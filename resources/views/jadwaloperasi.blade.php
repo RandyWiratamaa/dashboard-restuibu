@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4f8f7">
     <title>Jadwal Layanan — RS Restu Ibu</title>
-    <link rel="stylesheet" href="{{ asset('assets/css/jadwaloperasi.css') }}?v=10">
+    <link rel="stylesheet" href="{{ asset('assets/css/jadwaloperasi.css') }}?v=11">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0">
 </head>
 <body>
 <main class="schedule-shell">
     <header class="schedule-header">
         <a class="brand" href="{{ url('/') }}" aria-label="Kembali ke Dashboard Utama">
-            <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M18 5h12v13h13v12H30v13H18V30H5V18h13z"/></svg></span>
+            <span class="brand-logo" aria-hidden="true"><span class="material-symbols-rounded">medical_services</span></span>
             <span class="brand-copy"><strong>RS RESTU IBU</strong><small>Sistem Informasi Rumah Sakit</small></span>
         </a>
     </header>

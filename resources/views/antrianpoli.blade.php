@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#A0D6B4">
     <title>Antrian Poli — RS Restu Ibu</title>
-    <link rel="stylesheet" href="{{ asset('assets/css/antrianpoli.css') }}?v=7">
+    <link rel="stylesheet" href="{{ asset('assets/css/antrianpoli.css') }}?v=10">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0">
 </head>
 <body>
 
 <main class="queue-dashboard">
     <header class="queue-header">
         <a class="hospital-identity" href="{{ url('/') }}" aria-label="Kembali ke Dashboard Utama">
-            <span class="hospital-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M18 5h12v13h13v12H30v13H18V30H5V18h13z"/></svg></span>
+            <span class="hospital-logo" aria-hidden="true"><span class="material-symbols-rounded">medical_services</span></span>
             <span class="hospital-name"><strong>RS RESTU IBU</strong><span>Sistem Informasi Antrean Terpadu</span></span>
         </a>
         <div class="header-right">
@@ -31,11 +32,11 @@
                 <div class="service-topline">
                     <span class="service-icon" aria-hidden="true">
                         @if (($service['icon'] ?? '') === 'cashier')
-                            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h3m3 0h2"/></svg>
+                            <span class="material-symbols-rounded">point_of_sale</span>
                         @elseif (($service['icon'] ?? '') === 'pharmacy')
-                            <svg viewBox="0 0 24 24"><path d="M10.5 3.5a5 5 0 0 1 7.1 7.1l-7 7.1a5 5 0 0 1-7.1-7.1z"/><path d="m7 7 7 7"/><path d="M14 3h7v7"/></svg>
+                            <span class="material-symbols-rounded">medication</span>
                         @else
-                            <svg viewBox="0 0 24 24"><path d="M6 4v5a6 6 0 0 0 12 0V4M4 4h4m8 0h4M12 15v2a4 4 0 0 0 8 0v-1"/><circle cx="20" cy="14" r="1"/></svg>
+                            <span class="material-symbols-rounded">stethoscope</span>
                         @endif
                     </span>
                     <span class="service-status {{ !empty($service['status']) ? 'is-live' : 'is-pending' }}">
@@ -61,10 +62,24 @@
                 @endif
 
                 <div class="service-metrics">
-                    <div><span class="metric-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m3-9a3 3 0 0 0 0-6m3 15v-2a6 6 0 0 0-3-5"/></svg></span><span class="metric-copy"><small>NOMOR TERBIT HARI INI</small><strong>{{ $service['issued'] }} nomor</strong></span></div>
+                    <div><span class="metric-icon"><span class="material-symbols-rounded">groups</span></span><span class="metric-copy"><small>NOMOR TERBIT HARI INI</small><strong>{{ $service['issued'] }} nomor</strong></span></div>
                 </div>
             </article>
         @endforeach
+        <article class="service-card service-jkn">
+            <div class="service-topline">
+                <span class="service-icon" aria-hidden="true"><span class="material-symbols-rounded">contact_page</span></span>
+                <span class="service-status is-live"><i></i>LAYANAN JKN</span>
+            </div>
+            <h2>Check-in JKN</h2>
+            <p class="service-description">Check-in kunjungan pasien BPJS Kesehatan yang telah terdaftar hari ini.</p>
+            <div class="queue-number-panel">
+                <span class="queue-label">PASIEN BPJS KESEHATAN</span>
+                <strong><span class="material-symbols-rounded">badge</span></strong>
+                <small>Siapkan nomor kartu JKN 13 digit</small>
+            </div>
+            <button class="take-ticket-button" type="button" data-open-jkn-checkin>Mulai Check-in</button>
+        </article>
     </section>
 
     <dialog class="registration-modal" id="registration-modal" data-reopen="{{ $errors->any() ? 'true' : 'false' }}">
@@ -115,8 +130,30 @@
         </form>
     </dialog>
 
+    <dialog class="registration-modal jkn-checkin-modal" id="jkn-checkin-modal">
+        <form class="registration-form jkn-checkin-form" id="jkn-checkin-form" method="POST" action="{{ route('checkinjkn.check') }}">
+            @csrf
+            <button class="modal-close" type="button" aria-label="Tutup Check-in JKN" data-close-jkn-checkin>&times;</button>
+            <span class="eyebrow">PASIEN BPJS KESEHATAN</span>
+            <h2>Check-in JKN</h2>
+            <p class="modal-service-name">Masukkan nomor kartu JKN Anda untuk memeriksa jadwal kunjungan hari ini.</p>
+            <label for="jkn-card-number">Nomor Kartu JKN</label>
+            <input id="jkn-card-number" name="nomorkartu" type="text" inputmode="none" maxlength="13" pattern="[0-9]{13}" autocomplete="off" required aria-describedby="jkn-checkin-status" placeholder="13 digit nomor kartu">
+            <div class="jkn-numpad" aria-label="Numpad nomor kartu JKN">
+                @foreach (['1', '2', '3', '4', '5', '6', '7', '8', '9'] as $digit)
+                    <button type="button" data-jkn-digit="{{ $digit }}" aria-label="Angka {{ $digit }}">{{ $digit }}</button>
+                @endforeach
+                <button type="button" class="numpad-action" data-jkn-action="clear">Hapus</button>
+                <button type="button" data-jkn-digit="0" aria-label="Angka 0">0</button>
+                <button type="button" class="numpad-action" data-jkn-action="backspace" aria-label="Hapus satu angka">?</button>
+            </div>
+            <p class="record-check-status" id="jkn-checkin-status" role="status" aria-live="polite"></p>
+            <button class="submit-registration" id="jkn-checkin-submit" type="submit">Periksa &amp; Check-in</button>
+        </form>
+    </dialog>
+
     <footer class="queue-footer"><span class="footer-hospital-mark">+</span><span><strong>RS RESTU IBU</strong><small>Sistem Informasi Antrean Terpadu</small></span><span class="footer-note">Nomor antrean direset otomatis setiap hari.</span><a href="{{ url('/') }}">Dashboard Utama <b>↗</b></a></footer>
 </main>
-<script src="{{ asset('assets/js/antrianpoli.js') }}?v=3" defer></script>
+<script src="{{ asset('assets/js/antrianpoli.js') }}?v=5" defer></script>
 </body>
 </html>

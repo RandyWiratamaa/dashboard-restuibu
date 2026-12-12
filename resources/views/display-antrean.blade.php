@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4f8f7">
     <title>Display Informasi — RS Restu Ibu</title>
-    <link rel="stylesheet" href="{{ asset('assets/css/display.css') }}?v=18">
+    <link rel="stylesheet" href="{{ asset('assets/css/display.css') }}?v=19">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0">
 </head>
 <body>
 <div class="display-shell">
@@ -13,11 +14,11 @@
         <section class="queue-column" aria-label="Informasi antrean">
             <h1 class="queue-hospital-name">RS RESTU IBU</h1>
             <article class="queue-card">
-                <header class="queue-card-head teal-head"><div class="head-title"><span class="small-icon"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6M9 12h6M9 15h3"/></svg></span><h2>POLIKLINIK</h2></div><span class="recall" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13H3v4h4v-5H4zm16 0h1v4h-4v-5h3"/></svg></span></header>
+                <header class="queue-card-head teal-head"><div class="head-title"><span class="small-icon"><span class="material-symbols-rounded">description</span></span><h2>POLIKLINIK</h2></div><span class="recall" aria-hidden="true"><span class="material-symbols-rounded">record_voice_over</span></span></header>
                 <div class="queue-card-body"><p class="service-label">SEDANG DIPANGGIL</p><div class="queue-number" id="called-number-P">—</div><p class="called-patient" id="called-patient-P"></p><p class="called-clinic" id="called-clinic-P"></p><div class="counter-line"><span class="status-dot"></span><span id="call-status-P">Belum ada panggilan</span></div></div>
             </article>
             <article class="queue-card customer-card">
-                <header class="queue-card-head navy-head"><div class="head-title"><span class="small-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/></svg></span><h2>ADMINISTRASI</h2></div><span class="recall" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6M9 12h6M9 15h3"/></svg></span></header>
+                <header class="queue-card-head navy-head"><div class="head-title"><span class="small-icon"><span class="material-symbols-rounded">description</span></span><h2>ADMINISTRASI</h2></div><span class="recall" aria-hidden="true"><span class="material-symbols-rounded">receipt_long</span></span></header>
                 <div class="queue-card-body"><p class="service-label">SEDANG DIPANGGIL</p><div class="queue-number" id="called-number-A">—</div><p class="called-patient" id="called-patient-A"></p><p class="called-clinic" id="called-clinic-A"></p><div class="counter-line"><span class="status-dot navy-dot"></span><span id="call-status-A">Belum ada panggilan</span></div></div>
             </article>
         </section>
@@ -31,12 +32,8 @@
             <div class="video-screen" id="video-screen">
                 <video id="education-video" autoplay loop playsinline preload="auto" aria-label="Video edukasi dan informasi rumah sakit"></video>
                 <button class="video-toggle" id="video-toggle" type="button" aria-label="Putar video" title="Putar video">
-                    <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="m8 5 12 7-12 7z"/>
-                    </svg>
-                    <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M8 5h3v14H8zM15 5h3v14h-3z"/>
-                    </svg>
+                    <span class="material-symbols-rounded" aria-hidden="true">play_arrow</span>
+                    <span class="material-symbols-rounded" aria-hidden="true">pause</span>
                 </button>
             </div>
         </section>

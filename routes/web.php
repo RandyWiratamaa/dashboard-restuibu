@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DisplayController;
 use App\Http\Controllers\QueueCallController;
 use App\Http\Controllers\QueueTicketController;
+use App\Http\Controllers\CheckinjknController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -36,4 +37,12 @@ Route::get('/pemanggil/{code}/status', [QueueCallController::class, 'status'])
 Route::post('/pemanggil/{code}/publish', [QueueCallController::class, 'publish'])
     ->whereIn('code', ['P', 'A'])
     ->name('pemanggil.publish');
+
+Route::post('/checkinjkn', [CheckinjknController::class, 'check_data'])
+    ->middleware('throttle:10,1')
+    ->name('checkinjkn.check');
+Route::get('/checkinjkn/verifikasi', [CheckinjknController::class, 'verification'])
+    ->name('checkinjkn.verification');
+Route::post('/checkinjkn/verifikasi/frista', [CheckinjknController::class, 'confirmFrista'])
+    ->name('checkinjkn.confirm-frista');
 Route::get('/jadwaloperasi', [DashboardController::class, 'jadwal_operasi'])->name('jadwaloperasi');
